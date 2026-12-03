@@ -55,7 +55,8 @@ export default function Main() {
         </form>
 
         <div className="bg-white rounded-md shadow-md p-3 dark:bg-gray-900">
-          <p className={`${!sourceText ? "text-gray-600" : "text-gray-700 "} dark:text-gray-100`} id="translated-text">{translatedText || `Your translation will appear here...`} </p>
+          <p className={`${!sourceText ? "text-gray-600" : "text-gray-700 "} dark:text-gray-100`} id="translated-text" aria-live="polite">{translatedText || `Your translation will appear here...`} </p>
+          <p role="status" className="sr-only">{isLoading ? "Translating..." : ""}</p>
         </div>
       </section>
     </main>

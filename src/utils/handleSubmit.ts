@@ -8,10 +8,7 @@ type HandleSubmitProps = {
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-export async function handleSubmit(
-  e: React.FormEvent<HTMLFormElement>,
-  { lang, sourceText, setTranslatedText, setIsLoading }: HandleSubmitProps
-) {
+export async function handleSubmit(e: React.FormEvent<HTMLFormElement>, { lang, sourceText, setTranslatedText, setIsLoading }: HandleSubmitProps) {
   e.preventDefault();
 
   if (!sourceText) {
@@ -23,10 +20,8 @@ export async function handleSubmit(
     setIsLoading(true);
     const translation = await translateText(lang, sourceText);
     setTranslatedText(translation);
-  } catch (error) {
-    setTranslatedText(
-      `${error}: There was a problem translating your text. Please try again.`
-    );
+  } catch {
+    setTranslatedText("There was a problem translating your text. Please try again.");
   } finally {
     setIsLoading(false);
   }

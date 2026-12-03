@@ -1,25 +1,13 @@
+export type LangCode = "es" | "ko" | "fr";
+
 export type SupportedLanguage = {
   name: string;
-  code: string;
+  code: LangCode;
   flag: string;
 };
 
-export type LangCode = (typeof languages)[number]["code"];
-
 export const languages: SupportedLanguage[] = [
-  {
-    name: "Spanish",
-    code: "es",
-    flag: "🇪🇸",
-  },
-  {
-    name: "Korean",
-    code: "ko",
-    flag: "🇰🇷",
-  },
-  {
-    name: "French",
-    code: "fr",
-    flag: "🇫🇷",
-  },
+  { name: "Spanish", code: "es", flag: "🇪🇸" },
+  { name: "Korean", code: "ko", flag: "🇰🇷" },
+  { name: "French", code: "fr", flag: "🇫🇷" },
 ];

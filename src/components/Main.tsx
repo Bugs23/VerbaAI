@@ -49,13 +49,13 @@ export default function Main() {
           >
           </textarea>
           <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-4 pt-2">
-            <button type="submit" className="bg-blue-500 hover:bg-blue-600 cursor-pointer text-white rounded-md py-4 disabled:bg-blue-300 disabled:cursor-not-allowed shadow-md" disabled={isLoading}>Translate</button>
+            <button type="submit" className="bg-blue-600 hover:bg-blue-700 cursor-pointer text-white rounded-md py-4 disabled:bg-blue-300 disabled:cursor-not-allowed shadow-md" disabled={isLoading}>Translate</button>
             <button type="reset" onClick={handleReset} className="bg-white hover:bg-blue-100 text-blue-600 border-2 border-blue-500 cursor-pointer rounded-md py-4 shadow-md dark:bg-gray-900 dark:hover:bg-gray-700 dark:text-blue-200 dark:border-blue-400">Reset</button>
           </div>
         </form>
 
         <div className="bg-white rounded-md shadow-md p-3 dark:bg-gray-900">
-          <p className={`${!sourceText ? "text-gray-400" : "text-gray-700 "} dark:text-gray-100`} id="translated-text">{translatedText || `Your translation will appear here...`} </p>
+          <p className={`${!sourceText ? "text-gray-600" : "text-gray-700 "} dark:text-gray-100`} id="translated-text">{translatedText || `Your translation will appear here...`} </p>
         </div>
       </section>
     </main>

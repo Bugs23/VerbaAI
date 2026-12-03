@@ -9,14 +9,14 @@ export default function ThemeSwitch() {
       <input
         id="theme-toggle"
         type="checkbox"
-        aria-label="theme"
+        aria-label="Dark mode"
         onChange={toggleTheme}
         checked={theme === "dark"}
-        className="sr-only"
+        className="sr-only peer"
       />
       {/* Track */}
       <div
-        className="flex items-center w-12 h-6 bg-gray-300 dark:bg-gray-900 rounded-full transition-color"
+        className="flex items-center w-12 h-6 bg-gray-300 dark:bg-gray-900 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-white peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-blue-600"
       >
         {/* Knob */}
         <div

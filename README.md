@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# VerbaAI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live demo:** https://verba-ai.netlify.app
 
-Currently, two official plugins are available:
+A translation app that sends your text to Google's Gemini API and returns a
+translation in Spanish, Korean, or French. Non-Latin scripts like Korean also
+come back with a romanized version, so you can say it even if you can't read it.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+React, TypeScript, Vite, Tailwind CSS, the `@google/genai` SDK, Vitest + React
+Testing Library. Hosted on Netlify.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Running locally
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the project root with your Gemini API key:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_GEMINI_API_KEY=your-key-here
+```
+
+Then start the dev server:
+
+```bash
+npm run dev
+```
+
+Run the tests:
+
+```bash
+npx vitest run
+```
+
+## How it works
+
+- Pick a language, type your text, and click Translate.
+- `handleSubmit` skips the API call on empty input, disables the button while
+  waiting, and shows the result or a plain error message.
+- `translateText` sends one prompt to `gemini-3.5-flash-lite`: translate,
+  romanize non-Latin scripts, keep tone and emoji, and return only the
+  translation.
+- Dark mode is stored in a `ThemeContext`, saved to localStorage, and applied
+  with Tailwind `dark:` classes.
+
+## User feedback
+
+I had friends and family use the app with a task: "translate something you'd
+say to someone." Changes I made from what they told me:
+
+- They didn't know where the result would show, so I added an output box that
+  says "Your translation will appear here..."
+- They didn't know where to start, so I added placeholder text in the input.
+- The controls felt cramped on phones, so I added spacing and stacked the
+  buttons on small screens.
+
+## Accessibility
+
+Lighthouse accessibility score: 100 (up from 87).
+
+- Axe found low-contrast text and a logo with no `alt`. Fixed both.
+- Keyboard testing found no visible focus on the theme switch. Added a focus
+  ring.
+- VoiceOver testing found that translations, loading, and errors weren't
+  announced. Added an `aria-live` output and a screen-reader-only
+  "Translating..." status.
+- Language buttons use `aria-pressed`, so screen readers say which one is
+  selected.
+
+## Known limitations
+
+- **API key in the browser.** Vite puts `VITE_` variables into the client
+  bundle, so the key is visible. The fix is moving the Gemini call into a
+  Netlify Function so the key stays on the server.
+- **Prompt injection.** The instructions and the user's text are in one
+  prompt. Moving the instructions into `systemInstruction` would lower that
+  risk.
+- **Free-tier errors.** The free Gemini tier can return 503 (model busy). The
+  app should retry after a short wait and show a clearer message.
